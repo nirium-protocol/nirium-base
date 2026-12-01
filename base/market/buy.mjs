@@ -13,10 +13,11 @@ const ref = arg("ref");
 const payTo = arg("payto");
 const key = process.env.NIRIUM_EVM_PAYER_KEY;
 if (!ref || !payTo || !key) { console.error("need --ref, --payto and NIRIUM_EVM_PAYER_KEY"); process.exit(2); }
-const network = "eip155:84532";
+const network = arg("network", "eip155:84532");
+if (![ "eip155:84532", "eip155:8453" ].includes(network)) { console.error("--network must be eip155:84532 or eip155:8453"); process.exit(2); }
 
 const signer = privateKeyToAccount(key);
-const pay = createX402Fetch({ signer, network, maxAmountPerPayment: "10000", policy: createRulesPolicy({ maxAmount: "10000", allowPayTo: [payTo], onDecision: (r) => console.log(`policy ${r.outcome}`) }) });
+const pay = createX402Fetch({ signer, network, maxAmountPerPayment: "10000", allowMainnet: process.argv.includes("--allow-mainnet"), policy: createRulesPolicy({ maxAmount: "10000", allowPayTo: [payTo], onDecision: (r) => console.log(`policy ${r.outcome}`) }) });
 const res = await pay(url);
 const s = settlementOf(res);
 const data = await res.json();

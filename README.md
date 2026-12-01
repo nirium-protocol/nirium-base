@@ -24,7 +24,7 @@ Base's network table.
 | Receipt verifier (`base/verify-evm-receipt.mjs`) | yes, our selftest receipt | yes, our selftest receipt; fixtures from a third-party payment |
 | Pre-sign policy (`base/policy/`) | offline tests | not yet |
 | Pay and charge library (`base/sdk/`) | yes (selftest, 1 Dec 2026) | yes (selftest, 1 Dec 2026) |
-| x402 market (`base/market/`) | offline tests | not yet |
+| x402 market (`base/market/`) | offline tests | yes, live at nirium-market-base.fly.dev (selftest sale, 1 Dec 2026) |
 
 A row says "yes" only once a settled payment's hash is in [`evidence/`](evidence/README.md).
 Every payment there is made by the team to test the flow, labeled `selftest`, and is not usage.

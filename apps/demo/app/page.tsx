@@ -1,0 +1,55 @@
+"use client";
+import Link from "next/link";
+import { usePrefs } from "./Prefs";
+
+const MARKET = "https://nirium-market-base.fly.dev/v1/market/info";
+
+// The entry page: what Nirium on Base is, and what already exists, each with an honest state.
+export default function Home() {
+  const { t } = usePrefs();
+  const h = t.homePage;
+  return (
+    <main className="wrap wide">
+      <section className="hero">
+        <p className="badge">{h.badge}</p>
+        <h1 className="display">{h.titlePre} <em>Base</em></h1>
+        <p className="lead">{h.lead}</p>
+        <div className="mainnet">
+          <p className="mainnet-head"><span className="mainnet-dot" aria-hidden="true" />{h.onMainnet}</p>
+          <ul className="mainnet-items">{h.mainnetItems.map((item) => <li key={item}>{item}</li>)}</ul>
+        </div>
+        <div className="ctas">
+          <Link className="btn" href="/explorer">{h.verifyCta} <span aria-hidden="true">→</span></Link>
+          <a className="btn ghost" href="https://nirium.xyz/chains">{h.repoCta}</a>
+        </div>
+      </section>
+
+      <h2 className="label">{h.existsTitle}</h2>
+      <ul className="tiles">
+        <li className="card tile">
+          <p className="state-pill live">{h.live}</p>
+          <h3 className="tile-title">{h.verifyTitle}</h3>
+          <p>{h.verifyText}</p>
+          <Link href="/explorer">{h.verifyLink} →</Link>
+        </li>
+        <li className="card tile">
+          <p className="state-pill live">{h.charging}</p>
+          <h3 className="tile-title">{h.marketTitle}</h3>
+          <p>{h.marketText}</p>
+          <p className="mono small">{h.marketSales}</p>
+          <a href={MARKET} target="_blank" rel="noreferrer" className="mono small">/v1/market/info ↗</a>
+        </li>
+        <li className="card tile">
+          <p className="state-pill">{h.notPublished}</p>
+          <h3 className="tile-title">{h.libraryTitle}</h3>
+          <p>{h.libraryText}</p>
+        </li>
+        <li className="card tile soon">
+          <p className="state-pill">{h.soon}</p>
+          <h3 className="tile-title">{h.payTitle}</h3>
+          <p>{h.payText}</p>
+        </li>
+      </ul>
+    </main>
+  );
+}

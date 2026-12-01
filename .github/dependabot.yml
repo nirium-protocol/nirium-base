@@ -1,0 +1,30 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/base"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      x402-and-solana-evm:
+        patterns: ["@x402/*", "@solana/*", "viem"]
+  - package-ecosystem: npm
+    directory: "/base/market"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      x402-and-solana-evm:
+        patterns: ["@x402/*", "@solana/*", "viem"]
+  - package-ecosystem: npm
+    directory: "/base/demo"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      x402-and-solana-evm:
+        patterns: ["@x402/*", "@solana/*", "viem"]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly

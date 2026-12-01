@@ -1,0 +1,32 @@
+{
+  "version": "nirium-payment-binding-v1",
+  "content_sha256": "9937dbe714cfc3b38236186f01a2d953f87e7587bf118be0a126ffab67ddf42d",
+  "record": {
+    "labels": [
+      "selftest"
+    ],
+    "payment": {
+      "amount": "1001",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "decimals": 6,
+      "from": "0x6417804584b589da23a31e98ccd0077812fe2da2",
+      "locator": {
+        "index": 281,
+        "kind": "evm-log"
+      },
+      "network": "eip155:8453",
+      "to": "0x73fc43d426a89577c7b58f5fee50ec95d4396079",
+      "tx": "0x1cf6ef8fbe84f00a4e1599639cc01f7b29b8924ed2f32807e1dcc46fe758cf7c",
+      "x402": {
+        "nonce": "0xa515b9fa790e20c71b3e582059e582b2e92db36d7e26d7ced33bdd3a16da8852",
+        "resource": "unknown (third-party tx, test fixture only)",
+        "scheme": "exact"
+      }
+    },
+    "purpose": {
+      "note": "verifier test against a third-party PayAI settlement, not ours",
+      "ref": "fixture-base-2026-11-30"
+    }
+  },
+  "network": "eip155:8453"
+}

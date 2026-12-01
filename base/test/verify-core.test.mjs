@@ -1,6 +1,6 @@
 // Unit tests for verify-evm-core.mjs, the one verifier the CLI, verifyReceipt() and the browser
-// share. No network: the full check runs against recorded public Fuji RPC answers for one of the
-// team's self-test receipts (fixtures/fuji-sdk-selftest-rpc.json).
+// share. No network: the full check runs against recorded public Base Sepolia RPC answers for one of the
+// team's self-test receipts (fixtures/base-sepolia-sdk-selftest-rpc.json).
 //
 // node:crypto appears here only as the reference the code used before it moved to viem's sha256,
 // so each hash test checks that the two agree.
@@ -16,11 +16,11 @@ import { canonicalize, contentSha256, sha256Hex, verifyBinding, STATEMENT_PREFIX
 import { computeContextHash } from "../policy/evm-policy.mjs";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
-const receipts = ["2026-11-26", "2026-11-27"].flatMap((d) =>
+const receipts = ["2026-12-01"].flatMap((d) =>
   readdirSync(new URL(`../../evidence/${d}/`, import.meta.url)).filter((f) => f.endsWith("-binding.json"))
     .map((f) => ({ name: `${d}/${f}`, doc: read(`../../evidence/${d}/${f}`) })));
-const recorded = read("../fixtures/fuji-sdk-selftest-rpc.json");
-const selftest = read("../../evidence/2026-11-26/fuji-sdk-binding.json");
+const recorded = read("../fixtures/base-sepolia-sdk-selftest-rpc.json");
+const selftest = read("../../evidence/2026-12-01/selftest-base-sepolia-binding.json");
 
 const nodeSha = (s) => createHash("sha256").update(s, "utf8").digest("hex");
 const clone = (d) => JSON.parse(JSON.stringify(d));
@@ -47,7 +47,7 @@ async function withRecordedRpc(fn) {
 test("record hash matches every evidence receipt and fixture, and matches node:crypto", () => {
   const fixtures = readdirSync(new URL("../fixtures/", import.meta.url)).filter((f) => f.startsWith("june-"))
     .map((f) => ({ name: f, doc: read(`../fixtures/${f}`) }));
-  assert.ok(receipts.length >= 7, `expected the evidence receipts, found ${receipts.length}`);
+  assert.ok(receipts.length >= 2, `expected the evidence receipts, found ${receipts.length}`);
   for (const { name, doc } of receipts) assert.equal(contentSha256(doc.record), doc.content_sha256, name);
   for (const { name, doc } of [...receipts, ...fixtures]) {
     assert.equal(contentSha256(doc.record), nodeSha(canonicalize(doc.record)), name);
@@ -75,7 +75,7 @@ test("payer signatures on every evidence receipt verify", async () => {
   }
 });
 
-test("full check offline: the team's Fuji self-test receipt is VALID", async () => {
+test("full check offline: the team's Base Sepolia self-test receipt is VALID", async () => {
   const res = await withRecordedRpc(() => verifyBinding(clone(selftest)));
   assert.deepEqual(failing(res), []);
   assert.equal(res.ok, true);

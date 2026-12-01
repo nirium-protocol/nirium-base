@@ -1,6 +1,6 @@
 // Tests for nirium-base. The pay/serve loop runs offline against a local fake facilitator
 // that checks the payer's EIP-3009 signature before "settling". The receipt test reads one real
-// Fuji transaction from the team's own evidence over the public RPC.
+// Base Sepolia transaction from the team's own evidence over the public RPC.
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -137,8 +137,8 @@ test("a facilitator that is down answers 503 with a hint on paid routes only, an
   } finally { s.close(); }
 });
 
-test("bindReceipt rebuilds the team's real Fuji receipt from the chain, and refuses a signer that is not the payer", async () => {
-  const evidence = JSON.parse(readFileSync(new URL("../../../evidence/2026-11-26/fuji-a2-binding.json", import.meta.url), "utf8"));
+test("bindReceipt rebuilds the team's real Base Sepolia receipt from the chain, and refuses a signer that is not the payer", async () => {
+  const evidence = JSON.parse(readFileSync(new URL("../../../evidence/2026-12-01/selftest-base-sepolia-binding.json", import.meta.url), "utf8"));
   const p = evidence.record.payment;
   const doc = await bindReceipt({ tx: p.tx, network: p.network, ref: evidence.record.purpose.ref, note: evidence.record.purpose.note, resource: p.x402.resource, labels: evidence.record.labels });
   assert.deepEqual(doc.record, evidence.record);

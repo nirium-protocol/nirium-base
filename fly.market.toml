@@ -1,0 +1,35 @@
+# Fly app for the Base x402 market. Deploy from the repository root:
+#   fly deploy -c fly.market.toml --remote-only
+# The server holds no key: NIRIUM_EVM_PAYTO is the public address that receives each sale.
+app = "nirium-market-base"
+primary_region = "iad"
+
+[build]
+  dockerfile = "base/market/Dockerfile"
+
+[env]
+  PORT = "8080"
+  # Base Sepolia first (test tokens, the team's test payTo). Mainnet is a separate change:
+  # NIRIUM_NETWORK = "eip155:8453", the market-only payTo, and NIRIUM_MARKET_ALLOW_MAINNET = "1"
+  # (each mainnet sale is income for Nirium).
+  NIRIUM_NETWORK = "eip155:84532"
+  NIRIUM_EVM_PAYTO = "0xC7484059c45Cf89dDc487C836A6f821Dc5882051"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Stops when idle and starts on the first request: near zero cost with no traffic.
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    method = "GET"
+    path = "/health"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb" # geoip-lite (Tier A block) keeps its country data in memory; 256mb ran out (OOM, 27-nov-2026)

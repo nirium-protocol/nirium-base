@@ -16,3 +16,11 @@ Exit code 0 means valid, 1 means a check failed, 2 means bad input.
 | 2026-12-01 | Base Sepolia | SDK selftest: x402Serve + createX402Fetch with a rules policy, 0.01 USDC, PayAI settles, payer-signed receipt | [`0xa89dde53…`](https://sepolia.basescan.org/tx/0xa89dde53b3096abf37c3307942026d0ffef47523f29519aef5e685853ae04cde) | [`2026-12-01/selftest-base-sepolia-binding.json`](2026-12-01/selftest-base-sepolia-binding.json) |
 | 2026-12-01 | Base mainnet | SDK selftest: x402Serve + createX402Fetch with a rules policy, 0.01 USDC, PayAI settles, payer-signed receipt | [`0xaa086c5e…`](https://basescan.org/tx/0xaa086c5efae1d50afc7874bd3de68b3af70fae9c998f9a5f937f6b905b804d06) | [`2026-12-01/selftest-base-mainnet-binding.json`](2026-12-01/selftest-base-mainnet-binding.json) |
 | 2026-12-01 | Base mainnet | Market selftest: one $0.01 query to nirium-market-base.fly.dev bought by the team; the sale went to the market-only payTo | [`0x8e17c948…`](https://basescan.org/tx/0x8e17c948a2dcf3fff9c7512a2a12a2105c2ff4cf7b52440f8a67f94a20daf5cd) | [`2026-12-01/selftest-base-mainnet-market-binding.json`](2026-12-01/selftest-base-mainnet-market-binding.json) |
+
+## Listings
+
+Third-party directories that list the Base market. A listing means someone else checked that the endpoint answers; it is not usage, and no payment is counted from it.
+
+| Since | Directory | Entry | Checked |
+|---|---|---|---|
+| 2026-12-06 | [gold-402](https://github.com/Haustorium12/gold-402) by 24K Labs, a hand-checked x402 directory that probes every paid endpoint for a live 402 before listing and re-checks it every night | [Nirium Base Network Conditions](https://github.com/Haustorium12/gold-402/blob/main/directory/apis.md?plain=1#L471), added in [Haustorium12/gold-402#568](https://github.com/Haustorium12/gold-402/pull/568) | 2026-12-08: still listed in `directory/apis.md`, not in `DEPARTURES.md`; `nirium-market-base.fly.dev/v1/market` answers 402 |

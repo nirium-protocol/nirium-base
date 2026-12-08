@@ -8,7 +8,7 @@ COPY base/package.json base/package-lock.json ./
 RUN npm ci --ignore-scripts --no-audit --no-fund
 COPY base/sdk ./sdk
 COPY base/policy ./policy
-COPY base/verify-evm-core.mjs base/verify-evm-receipt.mjs ./
+COPY base/verify-evm-core.mjs base/verify-evm-pq.mjs base/verify-evm-receipt.mjs ./
 COPY base/market/package.json base/market/package-lock.json ./market/
 WORKDIR /app/base/market
 RUN npm ci --ignore-scripts --no-audit --no-fund

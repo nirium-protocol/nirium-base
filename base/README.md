@@ -51,7 +51,7 @@ Exit code 0 means valid, 1 means a check failed, 2 means bad input.
 
 A receipt can also carry an ML-DSA-65 (NIST FIPS 204) signature over the same statement the payer
 signs with EIP-191. The payer registers sha-256 of that key once, from its own address, in
-`NiriumPqKeyRegistry` (Base Sepolia `0x8750bCD53D4C1ab7ed4d54b79fD582AD89bC0Dfe`; Base mainnet: not deployed yet); the verifier
+`NiriumPqKeyRegistry` (Base Sepolia `0x8750bCD53D4C1ab7ed4d54b79fD582AD89bC0Dfe`; Base mainnet `0xEDe3823397E6E4471D53f9eb35Df91Ea2C711D30`); the verifier
 accepts the key only if it was registered in a block before the payment.
 
 ```js

@@ -29,6 +29,8 @@ export const PQ_REGISTRY = Object.freeze({
   // Filled in when NiriumPqKeyRegistry is deployed on each network (pq-registry/deploy.mjs).
   // Base Sepolia, deployed 8-dic-2026: tx 0x1f7fa2e38c5f978b4c3b08d952a9c89954b45e3e34e825ace1d7294dbbbee403, block 69205976
   "eip155:84532": "0x8750bCD53D4C1ab7ed4d54b79fD582AD89bC0Dfe",
+  // Base mainnet, deployed 8-dic-2026: tx 0x2bc420c4094b3264eeb26d077c756cdb127d316b81411ce19076d0c88cbcaeb1, block 67865479
+  "eip155:8453": "0xEDe3823397E6E4471D53f9eb35Df91Ea2C711D30",
 });
 
 export const PQ_REGISTRY_ABI = parseAbi([

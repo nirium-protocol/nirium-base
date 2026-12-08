@@ -1,7 +1,7 @@
 {
   "name": "nirium-base",
-  "version": "0.3.0",
-  "description": "Pay and charge with x402 on Base, refuse a payment before it is signed, and keep a payer-signed receipt bound to the exact USDC transfer",
+  "version": "0.4.0",
+  "description": "Pay and charge with x402 on Base, refuse a payment before it is signed, and keep a payer-signed receipt bound to the exact USDC transfer, optionally with a post-quantum (ML-DSA-65) signature",
   "type": "module",
   "license": "Apache-2.0",
   "repository": {
@@ -20,7 +20,9 @@
     "payments",
     "receipts",
     "ai-agents",
-    "eip-3009"
+    "eip-3009",
+    "post-quantum",
+    "ml-dsa"
   ],
   "exports": {
     ".": "./sdk/index.mjs",
@@ -30,7 +32,9 @@
     "./receipt": "./sdk/receipt.mjs",
     "./decision": "./sdk/decision.mjs",
     "./verify": "./verify-evm-core.mjs",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./pq": "./sdk/pq.mjs",
+    "./verify/pq": "./verify-evm-pq.mjs"
   },
   "bin": {
     "nirium-verify-evm": "verify-evm-receipt.mjs"
@@ -41,6 +45,7 @@
     "policy/x402-fetch.mjs",
     "policy/rules-policy.mjs",
     "verify-evm-core.mjs",
+    "verify-evm-pq.mjs",
     "verify-evm-receipt.mjs"
   ],
   "scripts": {
@@ -54,11 +59,12 @@
     "node": ">=20"
   },
   "dependencies": {
-    "viem": "2.58.7",
+    "@noble/post-quantum": "0.7.1",
     "@x402/core": "2.32.0",
     "@x402/evm": "2.32.0",
     "@x402/express": "2.32.0",
-    "@x402/fetch": "2.32.0"
+    "@x402/fetch": "2.32.0",
+    "viem": "2.58.7"
   },
   "peerDependencies": {
     "express": "^4.22.3 || ^5.3.0"

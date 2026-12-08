@@ -36,6 +36,8 @@ Base mainnet (`eip155:8453`, needs `allowMainnet: true`). `x402Serve` needs `exp
 | `nirium-base/receipt` | `bindReceipt` and `verifyReceipt` on their own, without the Express middleware |
 | `nirium-base/decision` | Decision receipts: `bindDecision`, `verifyDecision`, `collectDecisions` (also exported from `nirium-base`) |
 | `nirium-base/verify` | The receipt verifier as a library. No Node-only code, so it runs in Node and in the browser |
+| `nirium-base/pq` | Post-quantum signature on receipts: pqKeygen, registerPqKey, attestPq (also exported from nirium-base) |
+| `nirium-base/verify/pq` | The post-quantum checks on their own, browser-safe |
 
 Check a receipt from the command line:
 
@@ -44,6 +46,26 @@ npx -p nirium-base nirium-verify-evm receipt.json
 ```
 
 Exit code 0 means valid, 1 means a check failed, 2 means bad input.
+
+## Post-quantum signature
+
+A receipt can also carry an ML-DSA-65 (NIST FIPS 204) signature over the same statement the payer
+signs with EIP-191. The payer registers sha-256 of that key once, from its own address, in
+`NiriumPqKeyRegistry` (Base Sepolia `0x8750bCD53D4C1ab7ed4d54b79fD582AD89bC0Dfe`; Base mainnet `0xEDe3823397E6E4471D53f9eb35Df91Ea2C711D30`); the verifier
+accepts the key only if it was registered in a block before the payment.
+
+```js
+import { pqKeygen, registerPqKey, bindReceipt, verifyReceipt } from "nirium-base";
+
+const pq = pqKeygen();               // keep pq.seed safe: it rebuilds the key pair
+await registerPqKey({ account, publicKey: pq.publicKey, network: "eip155:84532" }); // once, ever
+const receipt = await bindReceipt({ tx, network: "eip155:84532", ref: "order-42", signer: account, pqSigner: pq });
+const { ok } = await verifyReceipt(receipt, { requirePq: true });
+```
+
+`npx -p nirium-base nirium-verify-evm receipt.json --require-pq` does the same from the command
+line. It protects the receipt, not the payment (the payment stays signed with secp256k1). The
+ML-DSA check runs in the verifier, not in a contract: Base has no ML-DSA precompile yet.
 
 Receipts are tamper-evident, not tamper-proof, and they do not prove that goods or a service
 were delivered. Non-custodial: every key stays with whoever pays or receives. No external audit

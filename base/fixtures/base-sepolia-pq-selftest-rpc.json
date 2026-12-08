@@ -1,0 +1,68 @@
+{
+  "_note": "Public Base Sepolia RPC answers for the pq self-test receipt of 8-dic-2026, recorded so the explorer tests run offline. registrationOf is the eth_call the verifier makes to NiriumPqKeyRegistry.",
+  "recordedAt": "2026-12-08T21:43:06.988Z",
+  "receipt": "evidence/2026-12-08/base-sepolia-pq-binding.json",
+  "chainId": "0x14a34",
+  "txReceipt": {
+    "type": "0x2",
+    "status": "0x1",
+    "cumulativeGasUsed": "0x42ef5",
+    "logs": [
+      {
+        "address": "0x036cbd53842c5426634e7929541ec2318f3dcf7e",
+        "topics": [
+          "0x98de503528ee59b575ef0c0a2576a82497bfc029a5685b209e9ec333479b10a5",
+          "0x000000000000000000000000ec10b2aa06262f8e6777aaf038673568552cb142",
+          "0x2a10e7c4f6ec9e051312e88f504732122ae71c20914bb6c917c0b6023cbfd481"
+        ],
+        "data": "0x",
+        "blockHash": "0x8aa07996219118f2654c2969a5862b0a88dcae68735fb24cd22d5b1ab15ccbec",
+        "blockNumber": "0x4200042",
+        "blockTimestamp": "0x6b186dcd",
+        "transactionHash": "0x7ca77c07121c6bbf30730bdb99743be84e6a4b22504590502b5767ac95614a68",
+        "transactionIndex": "0x3",
+        "logIndex": "0x2",
+        "removed": false,
+        "blockTimestampMs": "0x1a2576ce990"
+      },
+      {
+        "address": "0x036cbd53842c5426634e7929541ec2318f3dcf7e",
+        "topics": [
+          "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef",
+          "0x000000000000000000000000ec10b2aa06262f8e6777aaf038673568552cb142",
+          "0x000000000000000000000000c7484059c45cf89ddc487c836a6f821dc5882051"
+        ],
+        "data": "0x0000000000000000000000000000000000000000000000000000000000002710",
+        "blockHash": "0x8aa07996219118f2654c2969a5862b0a88dcae68735fb24cd22d5b1ab15ccbec",
+        "blockNumber": "0x4200042",
+        "blockTimestamp": "0x6b186dcd",
+        "transactionHash": "0x7ca77c07121c6bbf30730bdb99743be84e6a4b22504590502b5767ac95614a68",
+        "transactionIndex": "0x3",
+        "logIndex": "0x3",
+        "removed": false,
+        "blockTimestampMs": "0x1a2576ce990"
+      }
+    ],
+    "logsBloom": "0x00000000040000000000000000000000004000000000000000000000000000020000000000000000100000000000000000000000000000000000000200000000000000000000000000000008000000000000000000000000000000000000000c00000000000000000000000000000002000000000000000000000010000000000000000000000000010000200000000000000000800000004200000000000000000000000000000000000000000000000004000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000",
+    "transactionHash": "0x7ca77c07121c6bbf30730bdb99743be84e6a4b22504590502b5767ac95614a68",
+    "transactionIndex": "0x3",
+    "blockHash": "0x8aa07996219118f2654c2969a5862b0a88dcae68735fb24cd22d5b1ab15ccbec",
+    "blockNumber": "0x4200042",
+    "gasUsed": "0x16aac",
+    "effectiveGasPrice": "0x6acfc0",
+    "blobGasUsed": "0x1f93c",
+    "from": "0xc6699d2aada6c36dfea5c248dd70f9cb0235cb63",
+    "to": "0xca11bde05977b3631167028862be2a173976ca11",
+    "contractAddress": null,
+    "l1GasPrice": "0x5d35d2",
+    "l1GasUsed": "0x1225",
+    "l1Fee": "0x6927d56",
+    "l1BaseFeeScalar": "0x44d",
+    "l1BlobBaseFee": "0x64b2d",
+    "l1BlobBaseFeeScalar": "0xa118b",
+    "daFootprintGasScalar": "0x1be"
+  },
+  "registry": "0x8750bCD53D4C1ab7ed4d54b79fD582AD89bC0Dfe",
+  "registrationOfData": "0x99f72350000000000000000000000000ec10b2aa06262f8e6777aaf038673568552cb142",
+  "registrationOf": "0x440857baf77cc99f5314c9035eefcaa4d7d45f24a8b148bcbc4adc6c49f014a60000000000000000000000000000000000000000000000000000000004200037000000000000000000000000000000000000000000000000000000006b186dcb"
+}

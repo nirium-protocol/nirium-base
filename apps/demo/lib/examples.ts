@@ -19,6 +19,22 @@ export const STORIES = [
     },
   },
   {
+    cid: "QmW2xgKSKLC1WwkiTgFkQdYmoX1ccCeDTLC2gBTs3J84nd",
+    title: { en: "A post-quantum receipt on Base mainnet", es: "Un recibo post-cuántico en Base mainnet" },
+    text: {
+      en: "A $0.01 payment on Base mainnet on 8 Dec 2026, paid by the team, whose receipt also carries an ML-DSA-65 (NIST FIPS 204) signature. The payer registered that key on chain before paying; your browser checks both.",
+      es: "Un pago de $0.01 en Base mainnet el 8 dic 2026, pagado por el equipo, cuyo recibo también lleva una firma ML-DSA-65 (NIST FIPS 204). Quien paga registró esa llave en la cadena antes de pagar; tu navegador revisa las dos cosas.",
+    },
+  },
+  {
+    cid: "QmPJKfZ3Cd4nyjSy9WAEg2F6TyAsBozSGY3pQXooQo1i7K",
+    title: { en: "A receipt with a post-quantum signature", es: "Un recibo con firma post-cuántica" },
+    text: {
+      en: "A $0.01 payment on Base Sepolia whose receipt also carries an ML-DSA-65 (NIST FIPS 204) signature. The payer registered that key on chain before paying; your browser checks both. Try to break it.",
+      es: "Un pago de $0.01 en Base Sepolia cuyo recibo también lleva una firma ML-DSA-65 (NIST FIPS 204). Quien paga registró esa llave en la cadena antes de pagar; tu navegador revisa las dos cosas. Intenta romperla.",
+    },
+  },
+  {
     cid: "QmPFkCiyUXZd9Z6Na8d7WcPYEvxfP1ShRVNZ39ouwfLDUU",
     edit: "amount",
     title: { en: "An edited receipt", es: "Un recibo editado" },

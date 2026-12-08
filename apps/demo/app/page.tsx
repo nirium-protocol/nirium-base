@@ -1,7 +1,9 @@
 "use client";
 import Link from "next/link";
+import pkg from "nirium-base/package.json";
 import { usePrefs } from "./Prefs";
 
+const REPO = "https://github.com/nirium-protocol/nirium-base";
 const MARKET = "https://nirium-market-base.fly.dev/v1/market/info";
 
 // The entry page: what Nirium on Base is, and what already exists, each with an honest state.
@@ -20,7 +22,7 @@ export default function Home() {
         </div>
         <div className="ctas">
           <Link className="btn" href="/explorer">{h.verifyCta} <span aria-hidden="true">→</span></Link>
-          <a className="btn ghost" href="https://nirium.xyz/chains">{h.repoCta}</a>
+          <a className="btn ghost" href={REPO} target="_blank" rel="noreferrer">{h.repoCta}</a>
         </div>
       </section>
 
@@ -40,9 +42,11 @@ export default function Home() {
           <a href={MARKET} target="_blank" rel="noreferrer" className="mono small">/v1/market/info ↗</a>
         </li>
         <li className="card tile">
-          <p className="state-pill">{h.notPublished}</p>
+          <p className="state-pill live">npm · {pkg.version}</p>
           <h3 className="tile-title">{h.libraryTitle}</h3>
           <p>{h.libraryText}</p>
+          <pre className="cmd"><code>npm install nirium-base</code></pre>
+          <a href="https://www.npmjs.com/package/nirium-base" target="_blank" rel="noreferrer">npmjs.com ↗</a>
         </li>
         <li className="card tile soon">
           <p className="state-pill">{h.soon}</p>

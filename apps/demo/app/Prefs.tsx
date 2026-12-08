@@ -3,6 +3,7 @@
 // every page shares: the status bar, the header with the N, and the footer.
 import { createContext, useContext, useEffect, useState } from "react";
 import Link from "next/link";
+import pkg from "nirium-base/package.json";
 import { STRINGS, type Lang, type Strings } from "@/lib/i18n.ts";
 import { Logo } from "./Logo";
 
@@ -26,7 +27,7 @@ export function Prefs({ children }: { children: React.ReactNode }) {
     [t.status.checks, t.status.checksValue],
     [t.status.stored, t.status.storedValue],
     [t.status.networks, "Base Sepolia · Base mainnet"],
-    [t.status.library, t.status.libraryValue],
+    [t.status.library, `nirium-base ${pkg.version}`],
   ];
   return (
     <Ctx.Provider value={{ lang, t }}>

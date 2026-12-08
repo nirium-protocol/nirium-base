@@ -60,11 +60,11 @@
   },
   "dependencies": {
     "@noble/post-quantum": "0.7.1",
-    "@x402/core": "2.32.0",
-    "@x402/evm": "2.32.0",
-    "@x402/express": "2.32.0",
-    "@x402/fetch": "2.32.0",
-    "viem": "2.58.7"
+    "@x402/core": "2.33.0",
+    "@x402/evm": "2.33.0",
+    "@x402/express": "2.33.0",
+    "@x402/fetch": "2.33.0",
+    "viem": "2.58.10"
   },
   "peerDependencies": {
     "express": "^4.22.3 || ^5.3.0"

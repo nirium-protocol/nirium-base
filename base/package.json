@@ -1,6 +1,6 @@
 {
   "name": "nirium-base",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Pay and charge with x402 on Base, refuse a payment before it is signed, and keep a payer-signed receipt bound to the exact USDC transfer, optionally with a post-quantum (ML-DSA-65) signature",
   "type": "module",
   "license": "Apache-2.0",
@@ -70,7 +70,7 @@
     "@x402/evm": "2.32.0",
     "@x402/express": "2.32.0",
     "@x402/fetch": "2.32.0",
-    "viem": "2.58.7"
+    "viem": "2.58.13"
   },
   "peerDependencies": {
     "express": "^4.22.3 || ^5.3.0"

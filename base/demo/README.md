@@ -1,6 +1,6 @@
 # demo: x402 payment + Nirium binding on Base
 
-Reference code. Packages pinned: `@x402/express`, `@x402/evm`, `@x402/fetch`, `@x402/core` 2.32.0, `viem` 2.58.7, `express` 5.3.0. No keys are stored here.
+Reference code. Packages pinned: `@x402/express`, `@x402/evm`, `@x402/fetch`, `@x402/core` 2.32.0, `viem` 2.58.13, `express` 5.3.0. No keys are stored here.
 
 ## Before you start
 

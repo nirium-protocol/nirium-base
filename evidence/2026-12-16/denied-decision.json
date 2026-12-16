@@ -1,0 +1,40 @@
+{
+  "version": "nirium-decision-v1",
+  "content_sha256": "3d59bb71d573b5f6e5998b6b74857c20059d347982952c81453367d3076d47f8",
+  "record": {
+    "decision": {
+      "code": "AMOUNT_OVER_LIMIT",
+      "outcome": "DENY",
+      "policyVersion": "rules-v1",
+      "reason": "amount 10000 above limit 5000"
+    },
+    "intent": {
+      "amount": "10000",
+      "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+      "attempt": "3fa39a155f60af9db34da11fbd516d6d9b9b252a7b152551840895c00b96acaa",
+      "contextHash": "553dd0b0648a361cd74fc018b95351701e6a2475250dfc91525be7b57090b337",
+      "decimals": 6,
+      "from": "0xEC10B2aA06262f8e6777AAF038673568552CB142",
+      "method": "GET",
+      "network": "eip155:84532",
+      "nonce": "0xcaa13d3b5cc11a37dc56025778ffdd4736fdc61d2b66929ffa5d60de0f2c1cf3",
+      "payloadHash": "37d639199ef1fbf451fcc3dbb78930d215879792204dd92f75a428bf797ea708",
+      "resource": "http://127.0.0.1:45955/data",
+      "to": "0xC7484059c45Cf89dDc487C836A6f821Dc5882051"
+    },
+    "labels": [
+      "selftest"
+    ],
+    "purpose": {
+      "note": "Refused before signing: $0.01 is above the $0.005 limit",
+      "ref": "selftest-2026-12-16-base-sepolia-seal-deny"
+    }
+  },
+  "agent": {
+    "alg": "eip191-secp256k1",
+    "key": "0xEC10B2aA06262f8e6777AAF038673568552CB142",
+    "signature": "0x05c19acc19013a15938830ccd4c6410eaeb808ea2efcb23b8a17b49e9cbe2fb97aa83109c6f7174fb3676c0b0450435ef51d0909b261e5389b422cf88be7a20a1c",
+    "statement": "nirium-audit-v1:3d59bb71d573b5f6e5998b6b74857c20059d347982952c81453367d3076d47f8"
+  },
+  "network": "eip155:84532"
+}

@@ -40,6 +40,9 @@ compute the same hash.
 - `canonical(record)`: keys sorted recursively, no whitespace, strings as `JSON.stringify` writes
   them. Producers build `record` already in that order, so `JSON.stringify(record)` gives the same
   bytes.
+- `content_sha256` is the id of the **content**: it covers `record` only. It is not the hash of the file.
+  When the document is stored on IPFS, its CID is the id of the **whole file**, signature included: the
+  same record signed twice, or written with other spacing, has the same `content_sha256` and another CID.
 - Amounts are strings in atomic units (`"10000"` is 0.01 USDC).
 - The payer signs. Verifiers require `agent.key == record.payment.from`.
 
@@ -62,6 +65,13 @@ EVM (`eth_getTransactionReceipt`):
    equal the receipt. The transaction's own `to` is not used: facilitators may settle in a batch.
 3. The same receipt has an `AuthorizationUsed(from, x402.nonce)` log emitted by `asset`.
 4. The record hash matches `content_sha256`, and the EIP-191 signer of `agent.statement` is `from`.
+
+### What can be checked without a network
+
+The hash, the payer's signature and the optional fields need only the document. That shows who declared
+the payment and that the record was not edited. It does **not** show that the payment happened: for that,
+a verifier must read the transfer from the chain. A result that skipped the chain must say so
+(`verifyReceiptDocument` returns `scope: "document"`).
 
 ## Optional fields (receipt extensions)
 

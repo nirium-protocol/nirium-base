@@ -1,0 +1,37 @@
+{
+  "version": "nirium-decision-v1",
+  "content_sha256": "bcb9b58094caef10d83b580c6630845db846ef571ba0f7d20fe95200865d3739",
+  "record": {
+    "decision": {
+      "outcome": "SIGNED",
+      "policyVersion": "rules-v1"
+    },
+    "intent": {
+      "amount": "10000",
+      "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+      "attempt": "10f05067989d5224d690f9caf05aa4545d53dd9c17bafa65ecd7e755a162c8f9",
+      "contextHash": "29333f0abd2c3d73da737d1b7d86e27aea31e53606e39d2373eb3056c09e8521",
+      "decimals": 6,
+      "from": "0xEC10B2aA06262f8e6777AAF038673568552CB142",
+      "method": "GET",
+      "network": "eip155:84532",
+      "nonce": "0x1c6bb902c460b12b03daed303f825d07e83758d0f538e63df86c8cc185dfde1d",
+      "payloadHash": "e92db6af981ac8d66cd51f61b342c3d94a888510591f552da9e964fadd375a09",
+      "resource": "http://127.0.0.1:45955/data",
+      "to": "0xC7484059c45Cf89dDc487C836A6f821Dc5882051"
+    },
+    "labels": [
+      "selftest"
+    ],
+    "purpose": {
+      "ref": "selftest-2026-12-16-base-sepolia-seal"
+    }
+  },
+  "agent": {
+    "alg": "eip191-secp256k1",
+    "key": "0xEC10B2aA06262f8e6777AAF038673568552CB142",
+    "signature": "0x763d2f9b3ab66c461729c6993af070e968ed9ea85729ae01bfcd68e6804e73bf1d98769cce34a73ca9414e75d4e0d1bb5e640a8d516ec3827f6317a71e5ad06d1c",
+    "statement": "nirium-audit-v1:bcb9b58094caef10d83b580c6630845db846ef571ba0f7d20fe95200865d3739"
+  },
+  "network": "eip155:84532"
+}

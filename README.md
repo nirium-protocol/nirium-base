@@ -47,6 +47,8 @@ Base mainnet USDC as `USD Coin` (both version `2`). The name lives in each row o
 | [`vectors/`](vectors/README.md) | Conformance vectors: RFC 8785 canonical form and receipts with the verdict each must get |
 | [`base/verify-evm-core.mjs`](base/verify-evm-core.mjs) | Checks a receipt against a USDC `Transfer` log (tx hash + block logIndex), the EIP-3009 `AuthorizationUsed` nonce and the payer's signature. The CLI, `verifyReceipt` and a browser run this file |
 | [`base/verify-evm-receipt.mjs`](base/verify-evm-receipt.mjs) | The command line for it |
+| [`base/verify-evm-seal.mjs`](base/verify-evm-seal.mjs) | A ledger date for a receipt: checks that a transaction carries its statement, so the record existed by that block. Useful for a refusal, which has no payment on chain |
+| [`base/sdk/compare.mjs`](base/sdk/compare.mjs) | Authorized against paid: puts a decision receipt, its payment receipt and the transfer on chain side by side and lists what differs |
 | [`base/sdk/`](base/sdk/README.md) | The library: `x402Serve` to charge, `createX402Fetch` to pay (with an optional policy), `bindReceipt` and `verifyReceipt` |
 | [`base/pq-registry/`](base/pq-registry/README.md) | `NiriumPqKeyRegistry`: each payer registers, once, sha-256 of its ML-DSA-65 key, so a receipt's post-quantum signature can be tied to the payer |
 | [`base/verify-evm-pq.mjs`](base/verify-evm-pq.mjs) | The post-quantum check: the ML-DSA-65 signature and the payer's registration (block before the payment) |

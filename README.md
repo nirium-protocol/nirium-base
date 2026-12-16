@@ -2,6 +2,7 @@
 
 [![tests](https://github.com/nirium-protocol/nirium-base/actions/workflows/tests.yml/badge.svg)](https://github.com/nirium-protocol/nirium-base/actions/workflows/tests.yml)
 [![CodeQL](https://github.com/nirium-protocol/nirium-base/actions/workflows/codeql.yml/badge.svg)](https://github.com/nirium-protocol/nirium-base/actions/workflows/codeql.yml)
+[![npm](https://img.shields.io/npm/v/nirium-base.svg)](https://www.npmjs.com/package/nirium-base)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 Pay and charge with x402 on Base, refuse a payment before it is signed, and keep a receipt that
@@ -22,7 +23,8 @@ Base's network table.
 | Piece | Base Sepolia | Base mainnet |
 |---|---|---|
 | Receipt verifier (`base/verify-evm-receipt.mjs`) | yes, our selftest receipt | yes, our selftest receipt; fixtures from a third-party payment |
-| Pre-sign policy (`base/policy/`) | offline tests | not yet |
+| Pre-sign policy (`base/policy/`) | yes: one payment allowed and paid, the next refused and nothing settled (16 Dec 2026) | not yet |
+| Ledger date for a refusal (`base/verify-evm-seal.mjs`) | yes, the refusal above (16 Dec 2026) | not yet |
 | Pay and charge library (`base/sdk/`) | yes (selftest, 1 Dec 2026) | yes (selftest, 1 Dec 2026) |
 | Post-quantum signature on receipts (ML-DSA-65, `base/pq-registry/`) | yes, registry + one team self-test receipt (8 Dec 2026) | yes, registry + one team self-test receipt (8 Dec 2026) |
 | x402 market (`base/market/`) | offline tests | yes, live at nirium-market-base.fly.dev (selftest sale, 1 Dec 2026) |
@@ -59,6 +61,10 @@ Base mainnet USDC as `USD Coin` (both version `2`). The name lives in each row o
 | [`evidence/`](evidence/README.md) | The team's test payments, each with its receipt and explorer link |
 
 ## Quick start
+
+```bash
+npm install nirium-base
+```
 
 ```js
 import { x402Serve, createX402Fetch, settlementOf, bindReceipt, createRulesPolicy } from "nirium-base";

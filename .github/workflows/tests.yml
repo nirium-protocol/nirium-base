@@ -24,13 +24,13 @@ jobs:
           (cd base/market && npm ci --no-audit --no-fund)
       - name: Syntax
         run: for f in $(git ls-files "base/*.mjs"); do node --check "$f"; done
-      - name: Receipt verifier core (7 tests, no network)
+      - name: Receipt verifier core and conformance vectors (39 tests, no network)
         working-directory: base
         run: npm run test:verify
       - name: Pre-sign policy (19 tests, no network)
         working-directory: base
         run: npm run test:policy
-      - name: Library (pay, charge, receipts, decisions; 14 tests, one reads the public Base Sepolia RPC)
+      - name: Library (pay, charge, receipts, decisions, receipt extensions; 27 tests, one reads the public Base Sepolia RPC)
         working-directory: base
         run: npm run test:sdk
       - name: x402 market (4 tests, no network)
@@ -46,7 +46,7 @@ jobs:
           mkdir "$RUNNER_TEMP/consumer" && cd "$RUNNER_TEMP/consumer"
           npm init -y >/dev/null
           npm install --no-audit --no-fund "$RUNNER_TEMP"/nirium-base-*.tgz
-          node --input-type=module -e "for (const p of ['nirium-base','nirium-base/policy','nirium-base/policy/x402-fetch','nirium-base/policy/rules','nirium-base/receipt','nirium-base/verify','nirium-base/decision']) await import(p); console.log('imports ok')"
+          node --input-type=module -e "for (const p of ['nirium-base','nirium-base/policy','nirium-base/policy/x402-fetch','nirium-base/policy/rules','nirium-base/policy/payto-proof','nirium-base/receipt','nirium-base/verify','nirium-base/decision']) await import(p); console.log('imports ok')"
           npx --no-install nirium-verify-evm "$GITHUB_WORKSPACE/base/fixtures/payai-ok.json" --no-sig | tail -1 | grep -q "RESULT: VALID"
           if tar -tzf "$RUNNER_TEMP"/nirium-base-*.tgz | grep -E -i "test|example|evidence|fixture|market|demo"; then echo "unexpected files in the package"; exit 1; fi
 

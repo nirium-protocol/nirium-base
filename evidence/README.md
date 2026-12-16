@@ -26,3 +26,11 @@ Third-party directories that list the Base market. A listing means someone else 
 | Since | Directory | Entry | Checked |
 |---|---|---|---|
 | 2026-12-06 | [gold-402](https://github.com/Haustorium12/gold-402) by 24K Labs, a hand-checked x402 directory that probes every paid endpoint for a live 402 before listing and re-checks it every night | [Nirium Base Network Conditions](https://github.com/Haustorium12/gold-402/blob/main/directory/apis.md?plain=1#L471), added in [Haustorium12/gold-402#568](https://github.com/Haustorium12/gold-402/pull/568) | 2026-12-08: still listed in `directory/apis.md`, not in `DEPARTURES.md`; `nirium-market-base.fly.dev/v1/market` answers 402 |
+
+## Merged by other projects
+
+Code for Nirium that another project's maintainer reviewed and merged. A merge is not usage, and no record is counted from it.
+
+| Merged (UTC) | Project | What | Checked |
+|---|---|---|---|
+| 2026-12-16 | [agentkit-guard](https://github.com/meanusarcanus/agentkit-guard), spending guardrails for Coinbase AgentKit agents | [#3](https://github.com/meanusarcanus/agentkit-guard/pull/3): an optional `onDecision` callback, off by default, that reports every allowed or blocked action, and an [example](https://github.com/meanusarcanus/agentkit-guard/blob/main/examples/signed_decisions.ts) that signs each block and can anchor the record through Nirium Audit Trail. Nirium is only in the example, not in the guard's core | 2026-12-16: merged by the maintainer, both the callback and the example are on `main` |

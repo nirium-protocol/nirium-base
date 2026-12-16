@@ -1,0 +1,43 @@
+{
+  "id": "d04-allowed-joins-payment",
+  "kind": "decision",
+  "expect": "valid",
+  "description": "An ALLOWED decision whose intent.attempt equals payment.attempt of p02: the two receipts join.",
+  "doc": {
+    "version": "nirium-decision-v1",
+    "content_sha256": "ed1f3b351576af79a29ee87b25440c373d6093feb92358e316be433d71c3b547",
+    "record": {
+      "decision": {
+        "outcome": "ALLOWED",
+        "policyVersion": "rules-v1"
+      },
+      "intent": {
+        "amount": "10000",
+        "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+        "attempt": "d0dd2b4d179edcf36b2ebefd9c78c8e2c94bec09daff45b841dab2b8eb51515e",
+        "contextHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "decimals": 6,
+        "from": "0xE377b107e698F6a90Ec3aAe4D84c7c162Bc233ba",
+        "method": "GET",
+        "network": "eip155:84532",
+        "nonce": "0xf3a9c2e1b4d5a697f3a9c2e1b4d5a697f3a9c2e1b4d5a697f3a9c2e1b4d5a697",
+        "payloadHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "resource": "https://seller.example/v1/report",
+        "to": "0xd6D2101C1964996968C1f9dEBB8458e60B8b8d1B"
+      },
+      "labels": [
+        "vector"
+      ],
+      "purpose": {
+        "ref": "order-42"
+      }
+    },
+    "agent": {
+      "alg": "eip191-secp256k1",
+      "key": "0xE377b107e698F6a90Ec3aAe4D84c7c162Bc233ba",
+      "signature": "0x32a5cc98064feda202537b4fb1ed8de656693f46f718f2c66423066ab4f1d1d95cfd21db5611e345c11d3ddc5c86c99018be4faa0c32c967fe1c0869f42d800b1c",
+      "statement": "nirium-audit-v1:ed1f3b351576af79a29ee87b25440c373d6093feb92358e316be433d71c3b547"
+    },
+    "network": "eip155:84532"
+  }
+}

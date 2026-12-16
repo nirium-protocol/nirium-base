@@ -1,0 +1,44 @@
+{
+  "id": "d06-unknown-code",
+  "kind": "decision",
+  "expect": "invalid",
+  "description": "decision.code outside the closed list.",
+  "doc": {
+    "version": "nirium-decision-v1",
+    "content_sha256": "82a35734589d572d5cba12110451f1da4e076f8ad3a9eb0d9e8ae562a61d7a04",
+    "record": {
+      "decision": {
+        "code": "TOO_EXPENSIVE",
+        "outcome": "DENY",
+        "policyVersion": "rules-v1"
+      },
+      "intent": {
+        "amount": "10000",
+        "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+        "attempt": "d0dd2b4d179edcf36b2ebefd9c78c8e2c94bec09daff45b841dab2b8eb51515e",
+        "contextHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "decimals": 6,
+        "from": "0xE377b107e698F6a90Ec3aAe4D84c7c162Bc233ba",
+        "method": "GET",
+        "network": "eip155:84532",
+        "nonce": "0xf3a9c2e1b4d5a697f3a9c2e1b4d5a697f3a9c2e1b4d5a697f3a9c2e1b4d5a697",
+        "payloadHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "resource": "https://seller.example/v1/report",
+        "to": "0xd6D2101C1964996968C1f9dEBB8458e60B8b8d1B"
+      },
+      "labels": [
+        "vector"
+      ],
+      "purpose": {
+        "ref": "order-42"
+      }
+    },
+    "agent": {
+      "alg": "eip191-secp256k1",
+      "key": "0xE377b107e698F6a90Ec3aAe4D84c7c162Bc233ba",
+      "signature": "0xdb756b1a8cb03e254a20c75c2940ee4bcc85c81d8fd5d6d886d2ddb6b40506455a7f909eec7f441a9b9f39121f02854ec71be317b2781896e461bdc12c8e716f1c",
+      "statement": "nirium-audit-v1:82a35734589d572d5cba12110451f1da4e076f8ad3a9eb0d9e8ae562a61d7a04"
+    },
+    "network": "eip155:84532"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "p17-lone-surrogate",
+  "kind": "payment-binding",
+  "expect": "invalid",
+  "description": "A lone surrogate cannot be canonicalized (RFC 8785): the hash is refused, never guessed.",
+  "doc": {
+    "version": "nirium-payment-binding-v1",
+    "content_sha256": "7ed5df105f8d9a6931e001835abb8d1baab49c2f7deb7bd746781f210f366b27",
+    "record": {
+      "labels": [
+        "vector"
+      ],
+      "payment": {
+        "amount": "10000",
+        "asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+        "attempt": "d0dd2b4d179edcf36b2ebefd9c78c8e2c94bec09daff45b841dab2b8eb51515e",
+        "decimals": 6,
+        "from": "0xE377b107e698F6a90Ec3aAe4D84c7c162Bc233ba",
+        "locator": {
+          "index": 7,
+          "kind": "evm-log"
+        },
+        "network": "eip155:84532",
+        "to": "0xd6D2101C1964996968C1f9dEBB8458e60B8b8d1B",
+        "tx": "0x5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e",
+        "x402": {
+          "nonce": "0xf3a9c2e1b4d5a697f3a9c2e1b4d5a697f3a9c2e1b4d5a697f3a9c2e1b4d5a697",
+          "resource": "https://seller.example/v1/report",
+          "scheme": "exact"
+        }
+      },
+      "purpose": {
+        "note": "\ud800",
+        "ref": "order-42"
+      }
+    },
+    "agent": {
+      "alg": "eip191-secp256k1",
+      "key": "0xE377b107e698F6a90Ec3aAe4D84c7c162Bc233ba",
+      "signature": "0x6234311b9658bd00ccf6de941110b14d20ca056758be5a47a2a9633ffd3fdc46181630bf570c500d517e60485bf4407666362f060e11fd9aa584d059195dc5b81b",
+      "statement": "nirium-audit-v1:7ed5df105f8d9a6931e001835abb8d1baab49c2f7deb7bd746781f210f366b27"
+    },
+    "network": "eip155:84532"
+  }
+}

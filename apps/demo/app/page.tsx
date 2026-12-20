@@ -2,6 +2,7 @@
 import Link from "next/link";
 import pkg from "nirium-base/package.json";
 import { usePrefs } from "./Prefs";
+import { HeroArt, Ribbon } from "./Fx";
 import { COMPARE_TEXT } from "@/lib/compare-text.ts";
 
 const REPO = "https://github.com/nirium-protocol/nirium-base";
@@ -14,7 +15,8 @@ export default function Home() {
   const h = t.homePage;
   return (
     <main className="wrap wide">
-      <section className="hero">
+      <section className="hero home">
+        <div className="hero-copy">
         <p className="badge">{h.badge}</p>
         <h1 className="display">{h.titlePre} <em>Base</em></h1>
         <p className="lead">{h.lead}</p>
@@ -26,7 +28,11 @@ export default function Home() {
           <Link className="btn" href="/explorer">{h.verifyCta} <span aria-hidden="true">→</span></Link>
           <a className="btn ghost" href={REPO} target="_blank" rel="noreferrer">{h.repoCta}</a>
         </div>
+        </div>
+        <HeroArt chain="Base" receipt={lang === "es" ? "RECIBO" : "RECEIPT"} />
       </section>
+
+      <Ribbon words={[h.badge, t.status.checksValue, `${t.status.stored}: ${t.status.storedValue}`, "Base"]} />
 
       <h2 className="label">{h.existsTitle}</h2>
       <ul className="tiles">

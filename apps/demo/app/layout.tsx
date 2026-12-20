@@ -21,13 +21,13 @@ export const metadata: Metadata = {
     url: "https://nirium.xyz/base",
     title: "Nirium on Base",
     description: "A receipt signed by whoever pays, that anyone can check against Base, in the browser.",
-    images: [{ url: "https://nirium.xyz/branding-nirium/png/social-banner-1200x630.png", width: 1200, height: 630, alt: "Nirium on Base: a receipt signed by whoever pays, checked against Base in the browser" }],
+    images: [{ url: "https://nirium.xyz/og/base?v=4", width: 1200, height: 630, alt: "Nirium on Base: a receipt signed by whoever pays, checked against Base in the browser" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Nirium on Base",
     description: "A receipt signed by whoever pays, that anyone can check against Base, in the browser.",
-    images: ["https://nirium.xyz/branding-nirium/png/social-banner-1200x630.png"],
+    images: ["https://nirium.xyz/og/base?v=4"],
   },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };

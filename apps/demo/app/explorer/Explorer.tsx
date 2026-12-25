@@ -229,10 +229,10 @@ function CheckGroup({ title, checks }: { title: string; checks: Check[] }) {
       <h3>{title}</h3>
       <ol className="checks">
         {checks.map((c, i) => {
-          const why = !c.ok && reasonKey(c.name);
+          const why = !c.ok && !c.unchecked && reasonKey(c.name);
           return (
             <li key={i} className={c.ok ? "pass" : "fail"}>
-              <span className="state"><Mark ok={c.ok} /> {c.ok ? t.pass : t.fail}</span>
+              <span className="state"><Mark ok={c.unchecked ? null : c.ok} /> {c.ok ? t.pass : c.unchecked ? t.incomplete : t.fail}</span>
               <span className="mono name">{c.name}</span>
               {why && <span className="why">{t.reasons[why]}</span>}
               {c.detail && <span className="mono detail">{c.detail}</span>}

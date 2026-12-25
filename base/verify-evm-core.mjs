@@ -142,6 +142,17 @@ export function jsonAmbiguity(text) {
 
 const eqAddr = (a, b) => { try { return isAddressEqual(a, b); } catch { return false; } };
 
+/**
+ * Why the RPC gave no answer (an HTTP error, a timeout, a busy node, a node without the state of that
+ * block), or null when it did answer: "no such transaction" and a contract's revert are answers.
+ * No answer is not a verdict on the receipt, so a check that got none carries `unchecked: true`.
+ */
+export function noAnswer(e) {
+  const r = e?.walk?.((x) => /^(HttpRequest|RpcRequest|Timeout)Error$/.test(x?.name));
+  if (!r || e.walk((x) => x?.name === "ExecutionRevertedError")) return null;
+  return [r.shortMessage, r.status && `Status: ${r.status}`, r.details].filter(Boolean).join(" ");
+}
+
 // The values a receipt is compared by, read exactly as the format writes them. BigInt("10000 "),
 // BigInt("0x2710") and Number("7") all give a number, so a value in another form would match the
 // chain while the file, and any page that shows it, say something else.
@@ -341,6 +352,9 @@ async function sellerSignatureChecks(record, { sellerReceipt, sellerSigner }) {
   return [await sellerSignerCheck(sellerReceipt, sellerSigner, record.payment?.to)];
 }
 
+// add(name, ok, detail, unchecked): unchecked marks a check that failed only because nothing answered it.
+const adder = (checks) => (name, ok, detail = "", unchecked = false) => checks.push({ name, ok: !!ok, detail, ...(unchecked ? { unchecked: true } : {}) });
+
 // Throws when the document lacks what any check needs; returns the parts the checks use.
 function parseBinding(doc) {
   const p = doc?.record?.payment;
@@ -422,11 +436,12 @@ export async function verifyBindingDocument(doc, { requireSig = true, sellerRece
  *   sellerSigner: "payTo" or a 0x address; the seller's EIP-712 receipt must be signed by it.
  * @returns {Promise<{ ok, checks, transfer }>} transfer: what the chain shows at the receipt's log
  *   ({ from, to, value, asset, blockNumber, nonceUsed }), or null when there is no such transfer.
+ *   When every check that is not ok has `unchecked: true`, the RPC did not answer: that is no verdict.
  */
 export async function verifyBinding(doc, { requireSig = true, requirePq = false, rpc, sellerReceipt, responseBody, sellerSigner } = {}) {
   const checks = [];
   let transfer = null;
-  const add = (name, ok, detail = "") => checks.push({ name, ok: !!ok, detail });
+  const add = adder(checks);
 
   const parsed = parseBinding(doc);
   const { p, net } = parsed;
@@ -441,7 +456,8 @@ export async function verifyBinding(doc, { requireSig = true, requirePq = false,
   try {
     receipt = await client.getTransactionReceipt({ hash: p.tx });
   } catch (e) {
-    add("tx receipt found", false, e.shortMessage || e.message);
+    const why = noAnswer(e);
+    add("tx receipt found", false, why ?? (e.shortMessage || e.message), why !== null);
   }
   if (receipt) {
     add("tx status success (1)", receipt.status === "success", `status=${receipt.status} block=${receipt.blockNumber}`);
@@ -492,11 +508,11 @@ export async function verifyBinding(doc, { requireSig = true, requirePq = false,
     if (!PQ_REGISTRY[p.network]) {
       add("pq: key registered by the payer before the payment", false, `no NiriumPqKeyRegistry on ${p.network} yet`);
     } else if (!receipt) {
-      add("pq: key registered by the payer before the payment", false, "payment tx not found");
+      add("pq: key registered by the payer before the payment", false, "NOT checked: payment tx not read", true);
     } else {
       let reg = null;
       try { reg = await checkPqRegistration(client, p.network, p.from, doc.pq.key, receipt.blockNumber); }
-      catch (e) { add("pq: key registered by the payer before the payment", false, e.shortMessage || e.message); }
+      catch (e) { const why = noAnswer(e); add("pq: key registered by the payer before the payment", false, why ?? (e.shortMessage || e.message), why !== null); }
       if (reg) {
         const r = reg.registration;
         const detail = {

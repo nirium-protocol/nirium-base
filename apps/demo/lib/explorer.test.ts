@@ -75,6 +75,18 @@ test("a log of another contract that only looks like a Transfer does not hide th
   assert.deepEqual(v.transfers.map((x) => x.value), ["10000"]);
 });
 
+test("could not check comes from the RPC, never from a text the file carries", async () => {
+  const forged = structuredClone(receipt);
+  forged.record.payment.to = forged.record.payment.from;
+  forged.version = "HTTP request failed. Status: 429";
+  assert.equal((await withFetch(recordedRpc, () => verifyReceipt(forged))).status, "invalid");
+  // The node knows the network and not this transaction's block yet: nothing failed, nothing is proven.
+  const behind = ({ id, method, params }: { id: number; method: string; params: unknown[] }) => method === "eth_chainId" ? recordedRpc({ id, method, params })
+    : new Response(JSON.stringify({ jsonrpc: "2.0", id, error: { code: -32000, message: "header not found" } }), { headers: { "content-type": "application/json" } });
+  assert.equal((await withFetch(behind, () => verifyReceipt(receipt))).status, "incomplete");
+  assert.equal((await withFetch(behind, () => verifyReceipt(forged))).status, "invalid");
+});
+
 test("what the chain alone shows: the USDC Transfer at its block logIndex, and the EIP-3009 nonce", () => {
   const v = readTransaction(recorded.txReceipt, BASE_SEPOLIA, receipt.record.payment.tx, null);
   assert.equal(v.failed, false);

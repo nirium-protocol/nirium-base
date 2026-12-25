@@ -39,6 +39,14 @@ test("a real receipt: every link passes, and both sides show the same values", a
   assert.ok(by.reference.chain && receipt.record.payment.x402.nonce.startsWith(by.reference.chain.slice(0, 6)));
 });
 
+test("a transaction the RPC did not answer for is drawn as not checked, not as missing from the chain", async () => {
+  const silent = (async (url: string, init: RequestInit) => (JSON.parse(String(init.body)).method === "eth_chainId" ? rpc(url, init) : new Response("busy", { status: 429 }))) as unknown as typeof fetch;
+  const v = await withFetch(silent, () => verifyReceipt(receipt));
+  assert.equal(v.status, "incomplete");
+  const ls = links(receipt, null, "checks" in v ? v.checks : []);
+  assert.deepEqual(ls.filter((l) => !l.ok).map((l) => [l.key, l.failed]), [["amount", "not checked"], ["destination", "not checked"], ["reference", "not checked"], ["where", "not checked"]]);
+});
+
 test("each edit breaks exactly the links it should, with the verifier re-run from cache", async () => {
   const f = cachingFetch(rpc);
   await check(receipt, f);

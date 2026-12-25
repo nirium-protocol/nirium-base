@@ -38,7 +38,7 @@ export function links(doc: any, tx: TxView | null, checks: Check[]): Link[] {
   const pick = (key: LinkKey) => {
     const mine = checks.filter((c) => DECIDED_BY[key].test(c.name));
     const bad = mine.find((c) => !c.ok);
-    return { ok: mine.length > 0 && !bad, failed: bad?.name ?? (mine.length ? null : "not checked") };
+    return { ok: mine.length > 0 && !bad, failed: bad?.unchecked ? "not checked" : bad?.name ?? (mine.length ? null : "not checked") };
   };
   return [
     // The content link is not on chain: its right side is the hash this browser computed.

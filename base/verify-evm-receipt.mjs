@@ -20,7 +20,7 @@
 
 import { readFileSync, realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { verifyBinding, jsonAmbiguity } from "./verify-evm-core.mjs";
+import { verifyBinding, noAnswer, jsonAmbiguity } from "./verify-evm-core.mjs";
 import { verifySeal } from "./verify-evm-seal.mjs";
 import { verifyDecision, DECISION_VERSION } from "./sdk/decision.mjs";
 import { compareReceipts } from "./sdk/compare.mjs";
@@ -116,7 +116,11 @@ async function main() {
       differs = res.comparison.related !== true || res.comparison.differences.length > 0 || res.comparison.paidDespiteRefusal;
     }
     if (o["--seal"]) { const s = await verifySeal(doc, { tx: o["--seal"], rpc }); take(s); res.seal = s.seal; }
-  } catch (e) { bad(`bad input: ${e.message}`); }
+  } catch (e) {
+    const why = noAnswer(e);
+    if (why === null) bad(`bad input: ${e.message}`);
+    take({ ok: false, checks: [{ name: "the RPC answered", ok: false, detail: why, unchecked: true }] });
+  }
   res.ok &&= !differs;
   // One check that really failed is a verdict, whatever was left unanswered.
   const notChecked = !res.ok && !differs && res.checks.every((c) => c.ok || c.unchecked);

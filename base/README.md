@@ -4,7 +4,7 @@ Pay and charge with x402 on Base, refuse a payment before it is signed, and keep
 receipt bound to the exact USDC `Transfer` log.
 
 The chain already shows who paid whom, how much and when. The receipt adds what the chain does
-not keep: which order the payment was for and who declared it. Anyone can check it against Base
+not keep: which order the payment was for and which key declared it. Anyone can check it against Base
 with a public RPC. Part of [Nirium](https://nirium.xyz). Source, tests and the team's test
 payments: [nirium-base](https://github.com/nirium-protocol/nirium-base).
 

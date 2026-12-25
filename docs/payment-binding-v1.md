@@ -68,7 +68,7 @@ EVM (`eth_getTransactionReceipt`):
 
 ### What can be checked without a network
 
-The hash, the payer's signature and the optional fields need only the document. That shows who declared
+The hash, the payer's signature and the optional fields need only the document. That shows which key declared
 the payment and that the record was not edited. It does **not** show that the payment happened: for that,
 a verifier must read the transfer from the chain. A result that skipped the chain must say so
 (`verifyReceiptDocument` returns `scope: "document"`).
@@ -88,5 +88,5 @@ Inside `record`, covered by `content_sha256`, checked when present
 
 ## What it does not prove
 
-The chain proves the transfer. The receipt adds who declared it and what it was for (`purpose`).
+The chain proves the transfer. The receipt adds which key declared it and what it was for (`purpose`).
 It does not prove that the goods or service were delivered.

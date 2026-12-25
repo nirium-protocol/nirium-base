@@ -3,6 +3,7 @@ declare module "nirium-base/verify" {
   export type Check = { name: string; ok: boolean; detail: string };
   export function verifyBinding(doc: unknown, opts?: { requireSig?: boolean; rpc?: string }): Promise<{ ok: boolean; checks: Check[] }>;
   export function contentSha256(record: unknown): string;
+  export function jsonAmbiguity(text: string): string | null;
   export const VERSION: string;
 }
 

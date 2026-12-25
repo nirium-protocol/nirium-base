@@ -2,7 +2,7 @@
 // receipt the visitor pasted, and sorts the result for the page. Nothing leaves the browser except
 // the RPC calls the verifier makes to the receipt's own network.
 
-import { verifyBinding, type Check } from "nirium-base/verify";
+import { verifyBinding, jsonAmbiguity, type Check } from "nirium-base/verify";
 import { extractCid } from "./ipfs.ts";
 import { NETWORKS, HASH_RE, rpcFailureOf, type RpcFailure } from "./chain.ts";
 
@@ -12,7 +12,8 @@ export type Input =
   | { kind: "hash"; hash: string }
   | { kind: "cid"; cid: string }
   | { kind: "foreign"; family: "stellar" | "svm" }
-  | { kind: "invalid"; reason: "not-json" | "not-a-receipt" | "unknown-network" | "unrecognized" };
+  | { kind: "invalid"; reason: InvalidReason };
+export type InvalidReason = "not-json" | "ambiguous" | "not-a-receipt" | "unknown-network" | "unrecognized";
 
 /** Decides what was pasted: a CID (or gateway URL), a transaction hash, or a receipt. The network
  *  comes from the receipt itself, never from the page. */
@@ -20,9 +21,7 @@ export function classify(text: string): Input {
   const t = text.trim();
   if (!t) return { kind: "invalid", reason: "unrecognized" };
   if (t.startsWith("{")) {
-    let doc: any;
-    try { doc = JSON.parse(t); } catch { return { kind: "invalid", reason: "not-json" }; }
-    return classifyDoc(doc);
+    return readDoc(t);
   }
   const cid = extractCid(t);
   if (cid) return { kind: "cid", cid };
@@ -34,6 +33,13 @@ export function classify(text: string): Input {
 
 /** Any value of the file as text to show: a field that should be text can hold a list or an object. */
 export const asText = (v: unknown): string => (typeof v === "string" ? v : v === undefined || v === null ? "" : JSON.stringify(v));
+
+/** The text of a file or of the field, as a receipt. One that can be read in two ways is not read at all. */
+export function readDoc(text: string): Input {
+  let doc: any;
+  try { doc = JSON.parse(text); } catch { return { kind: "invalid", reason: "not-json" }; }
+  return jsonAmbiguity(text) ? { kind: "invalid", reason: "ambiguous" } : classifyDoc(doc);
+}
 
 /** A parsed document: a receipt for this page's networks, one for another network, or neither. */
 export function classifyDoc(doc: any): Input {

@@ -10,6 +10,7 @@ import { links, edit, cachingFetch, withFetch, type Edit } from "./mechanism.ts"
 const read = (p: string) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const recorded = read("../../../base/fixtures/base-sepolia-sdk-selftest-rpc.json");
 const receipt = read("../../../evidence/2026-12-01/selftest-base-sepolia-binding.json");
+const TRANSFER = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
 const tx = readTransaction(recorded.txReceipt, BASE_SEPOLIA, recorded.txReceipt.transactionHash, null);
 
 let calls = 0;
@@ -72,6 +73,9 @@ test("a file with values of another type is drawn as text, and what it says is n
   }
   const lost = await odd((d) => { d.record.payment.locator.index = 999999; });
   assert.deepEqual([lost.amount.chain, lost.amount.ok, lost.amount.failed], [null, false, "not checked"]);
+  // The log next to it is the USDC contract's too, and it moved nothing.
+  const next = await odd((d) => { d.record.payment.locator.index = Number(recorded.txReceipt.logs.find((l: any) => l.topics[0] !== TRANSFER).logIndex); });
+  assert.deepEqual([next.amount.chain, next.amount.ok], [null, false]);
   await odd((d) => { d.agent.key = { a: 1 }; });
   await odd((d) => { d.content_sha256 = ["x"]; });
   const real = by(await check(receipt, rpc)).content.chain;

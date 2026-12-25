@@ -14,7 +14,7 @@ export type Link = { key: LinkKey; receipt: string; chain: string | null; ok: bo
 const DECIDED_BY: Record<LinkKey, RegExp> = {
   content: /^content_sha256 |^agent\.statement /,
   payer: /^agent\.key |^EIP-191 signature|^Transfer\.from /,
-  amount: /^Transfer\.value |^log \d+ emitted by asset/,
+  amount: /^Transfer\.value |^log \d+ (emitted by asset|is Transfer)/,
   destination: /^Transfer\.to /,
   reference: /^AuthorizationUsed/,
   where: /^network == eip155:|^tx |^log \d+ is Transfer/,

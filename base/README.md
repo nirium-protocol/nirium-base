@@ -46,6 +46,9 @@ Check a receipt from the command line:
 
 ```bash
 npx -p nirium-base nirium-verify-evm receipt.json
+# a real one to try: our own test payment on Base mainnet
+curl -sO https://raw.githubusercontent.com/nirium-protocol/nirium-base/main/evidence/2026-12-01/selftest-base-mainnet-binding.json
+npx -p nirium-base nirium-verify-evm selftest-base-mainnet-binding.json
 # with what you received: the seller's receipt and the response body
 npx -p nirium-base nirium-verify-evm receipt.json --seller-receipt seller.json --response-body body.bin
 # the seller's EIP-712 receipt must be signed by the address that was paid

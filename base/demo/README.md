@@ -22,11 +22,11 @@ Reference code. Packages pinned: `@x402/express`, `@x402/evm`, `@x402/fetch`, `@
 
 ## Base mainnet selftest
 
-Same steps with `NIRIUM_NETWORK=eip155:8453` on server and client, plus `NIRIUM_ALLOW_MAINNET=1` on the client (without it, the client refuses to pay on mainnet). The asset switches to `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`. PayAI publishes a per-settlement rate for Base mainnet on its `/supported` page (0.00142 USD on 30-nov-2026); Base Sepolia is free. Keep the `selftest` label.
+Same steps with `NIRIUM_NETWORK=eip155:8453` on server and client, plus `NIRIUM_ALLOW_MAINNET=1` on the client (without it, the client refuses to pay on mainnet). The asset switches to `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`. PayAI publishes a per-settlement rate for Base mainnet on its `/supported` page (0.00142 USD on 30 Nov 2026); Base Sepolia is free. Keep the `selftest` label.
 
 ## Notes
 
 - The EIP-712 domain name of USDC differs per network: `USDC` on Base Sepolia, `USD Coin` on Base mainnet (both version `2`). The server takes it from `networks.mjs` and sends it in `price.extra`; the client allows the asset through `spendControls.allowedAssets`, which is also the per-payment cap.
 - The transfer method defaults to EIP-3009 (`transferWithAuthorization`) when `extra.assetTransferMethod` is not set.
-- `locator.index` is the log index within the **block**, not within the tx. PayAI settles through Multicall3 on Base too (seen on mainnet, 30-nov-2026), so the tx `to` is not the USDC contract.
+- `locator.index` is the log index within the **block**, not within the tx. PayAI settles through Multicall3 on Base too (seen on mainnet, 30 Nov 2026), so the tx `to` is not the USDC contract.
 - `record` is written with keys already sorted, so `sha256(JSON.stringify(record))` equals the canonical hash.

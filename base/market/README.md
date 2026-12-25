@@ -12,8 +12,8 @@ Network conditions of Base for $0.01 per query, paid with x402.
   `eth_getBlockByNumber`). Network data only: no token prices and no recommendation to transact.
 - Payment goes from the buyer straight to the market's `payTo`, settled by an independent
   facilitator (PayAI). The market stores nothing about buyers.
-- Not deployed yet. It goes to Fly as `nirium-market-base`, on Base Sepolia first. Team test sales
-  are self-tests (see `../../evidence/README.md`), not usage. On mainnet each sale is income for Nirium,
+- Live on mainnet at `https://nirium-market-base.fly.dev/v1/market` since 1 Dec 2026. The only sale so far is the team's own
+  self-test (see `../../evidence/README.md`); it is not usage. Each sale is income for Nirium,
   which is why the server refuses mainnet unless `NIRIUM_MARKET_ALLOW_MAINNET=1`, set on purpose
   in `fly.market.toml`.
 
@@ -22,7 +22,7 @@ Network conditions of Base for $0.01 per query, paid with x402.
 npm ci
 NIRIUM_EVM_PAYTO=0x... node server.mjs                                   # port 4022
 NIRIUM_EVM_PAYER_KEY=0x... node buy.mjs --payto 0x... --ref order-1      # buys one query, writes a receipt
-npm test                                                                 # 4 tests, offline
+npm test                                                                 # offline
 ```
 
 `buy.mjs` uses the SDK with a policy, so the buyer only signs what the policy allows, and it

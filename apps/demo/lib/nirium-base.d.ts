@@ -1,8 +1,11 @@
 // Types for the parts of the nirium-base package (plain .mjs) this app uses.
 declare module "nirium-base/verify" {
-  export type Check = { name: string; ok: boolean; detail: string };
+  /** unchecked: the check is not ok only because the RPC gave no answer. */
+  export type Check = { name: string; ok: boolean; detail: string; unchecked?: boolean };
   export function verifyBinding(doc: unknown, opts?: { requireSig?: boolean; rpc?: string }): Promise<{ ok: boolean; checks: Check[] }>;
   export function contentSha256(record: unknown): string;
+  export function jsonAmbiguity(text: string): string | null;
+  export function noAnswer(error: unknown): string | null;
   export const VERSION: string;
 }
 
@@ -18,7 +21,7 @@ declare module "nirium-base/decision" {
 }
 
 declare module "nirium-base/compare" {
-  type Check = { name: string; ok: boolean; detail?: string };
+  type Check = { name: string; ok: boolean; detail?: string; unchecked?: boolean };
   export type Comparison = {
     ok: boolean; outcome: string; permitted: boolean; related: boolean | null; unrelated: string[];
     rows: { field: "amount" | "payTo" | "resource"; authorized: string; receipt: string | null; onChain: string | null; same: boolean }[];

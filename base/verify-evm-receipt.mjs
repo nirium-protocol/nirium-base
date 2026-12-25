@@ -15,7 +15,8 @@
 //
 // Every check lives in the modules verifyReceipt() and the browser run. This file only reads the
 // files, prints the checks and sets the exit code:
-// 0 = every check passed and nothing differs, 1 = something failed or differs, 2 = bad input.
+// 0 = every check passed and nothing differs, 1 = something failed or differs, 2 = bad input, or
+// NOT CHECKED: nothing failed, but at least one check got no answer.
 
 import { readFileSync, realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -48,12 +49,12 @@ function parseArgs(argv) {
 }
 const readJson = (path, what) => { try { return JSON.parse(readFileSync(path, "utf8")); } catch (e) { return bad(`bad ${what} file: ${e.message}`); } };
 
-const printChecks = (checks) => { for (const c of checks) console.log(`${c.ok ? "PASS" : "FAIL"}  ${c.name}${c.detail ? "  [" + c.detail + "]" : ""}`); };
+const printChecks = (checks) => { for (const c of checks) console.log(`${c.ok ? "PASS" : c.unchecked ? "NOT CHECKED" : "FAIL"}  ${c.name}${c.detail ? "  [" + c.detail + "]" : ""}`); };
 
 function printComparison(c) {
   console.log(`\nDECISION ${c.outcome}${c.permitted ? "" : " (refused: nothing was to be signed)"}`);
   if (c.related === null) {
-    console.log(c.nonce.used ? `The nonce was used or cancelled on chain (read at block ${c.nonce.block}).` : `No payment with this nonce settled up to block ${c.nonce.block}.`);
+    if (c.nonce) console.log(c.nonce.used ? `The nonce was used or cancelled on chain (read at block ${c.nonce.block}).` : `No payment with this nonce settled up to block ${c.nonce.block}.`);
     return;
   }
   if (!c.related) { console.log(`These receipts are about different payments (${c.unrelated.join(", ")} differ).`); return; }
@@ -78,28 +79,36 @@ async function main() {
   const decision = o["--decision"] ? readJson(o["--decision"], "--decision") : undefined;
 
   const res = { ok: true, checks: [] };
+  let differs = false;
   const take = (r, prefix = "") => { res.ok &&= r.ok; res.checks.push(...r.checks.map((c) => (prefix ? { ...c, name: prefix + c.name } : c))); };
   try {
     if (isDecision) {
       take(await verifyDecision(doc));
       // A hash-only decision names no nonce: there is nothing to look up.
-      if (doc.record) { res.comparison = await compareReceipts({ decision: doc, rpc }); res.ok &&= res.comparison.ok; }
+      if (doc.record) {
+        const c = res.comparison = await compareReceipts({ decision: doc, rpc });
+        if (c.nonce) differs = !c.ok;
+        else take({ ok: false, checks: [{ name: "the nonce was looked up in the USDC contract", ok: false, detail: "NOT checked: the decision names another token", unchecked: true }] });
+      }
     } else take(await verifyBinding(doc, opts));
     if (decision) {
       res.comparison = await compareReceipts({ decision, payment: doc, rpc });
       take(res.comparison.decision, "decision: ");
-      res.ok &&= res.comparison.related === true && res.comparison.differences.length === 0 && !res.comparison.paidDespiteRefusal;
+      differs = res.comparison.related !== true || res.comparison.differences.length > 0 || res.comparison.paidDespiteRefusal;
     }
     if (o["--seal"]) { const s = await verifySeal(doc, { tx: o["--seal"], rpc }); take(s); res.seal = s.seal; }
   } catch (e) { bad(`bad input: ${e.message}`); }
+  res.ok &&= !differs;
+  // One check that really failed is a verdict, whatever was left unanswered.
+  const notChecked = !res.ok && !differs && res.checks.every((c) => c.ok || c.unchecked);
 
   if (o["--json"]) console.log(JSON.stringify(res, null, 2));
   else {
     printChecks(res.checks);
-    if (res.comparison) printComparison(res.comparison);
-    console.log(res.ok ? "RESULT: VALID" : "RESULT: INVALID");
+    if (res.comparison && !notChecked) printComparison(res.comparison);
+    console.log(`RESULT: ${res.ok ? "VALID" : notChecked ? "NOT CHECKED" : "INVALID"}`);
   }
-  process.exit(res.ok ? 0 : 1);
+  process.exit(res.ok ? 0 : notChecked ? 2 : 1);
 }
 
 // Run main() when executed directly, including through the npm bin symlink: compare real paths,

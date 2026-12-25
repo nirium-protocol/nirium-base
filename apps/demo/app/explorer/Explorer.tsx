@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePrefs } from "../Prefs";
 import { STORIES } from "@/lib/examples.ts";
 import { fetchCid, type Attempt } from "@/lib/ipfs.ts";
-import { classify, classifyDoc, verifyReceipt, isChainCheck, reasonKey, FOREIGN_URL, type Verdict } from "@/lib/receipt.ts";
+import { asText, classify, classifyDoc, verifyReceipt, isChainCheck, reasonKey, FOREIGN_URL, type Verdict } from "@/lib/receipt.ts";
 import { BASE_SEPOLIA, BASE_MAINNET, NETWORKS, explorerTxUrl, formatUnits, lookupTransaction, rpcFailureOf, type RpcFailure, type TxView } from "@/lib/chain.ts";
 import type { Check } from "nirium-base/verify";
 import { verifyDecision } from "nirium-base/decision";
@@ -20,6 +20,7 @@ type Source = { cid: string; gateway: string; cidCheck: boolean | null };
 type Result =
   | { kind: "receipt"; network: string; verdict: Verdict; source: Source | null; original: Record<string, any>; doc: Record<string, any>; tx: TxView | null; edits: Edit[] }
   | { kind: "decision"; network: string; ok: boolean; checks: Check[]; source: Source | null; doc: Record<string, any> }
+  | { kind: "unreadable"; message: string }
   | { kind: "tx"; found: TxView[]; error: RpcFailure | null }
   | { kind: "foreign"; family: "stellar" | "svm"; cid: string | null }
   | { kind: "mismatch"; cid: string; gateway: string }
@@ -45,7 +46,8 @@ export function Explorer() {
     if (c.kind === "foreign") return setResult({ kind: "foreign", family: c.family, cid: source?.cid ?? null });
     if (c.kind === "decision") {
       setBusy("checking");
-      const v = await verifyDecision(c.doc);
+      let v;
+      try { v = await verifyDecision(c.doc); } catch (e) { return setResult({ kind: "unreadable", message: String((e as Error).message) }); }
       return setResult({ kind: "decision", network: c.network, ok: v.ok, checks: v.checks.map((k) => ({ ...k, detail: k.detail ?? "" })), source, doc: c.doc });
     }
     if (c.kind !== "receipt") return setResult({ kind: "invalid", reason: c.kind === "invalid" ? c.reason : "not-a-receipt" });
@@ -187,6 +189,7 @@ function SourceLine({ source }: { source: Source | null }) {
 function ResultView({ result, onEdit, rechecking }: { result: Result; onEdit: (e: Edit | null) => void; rechecking: boolean }) {
   const { t } = usePrefs();
   if (result.kind === "invalid") return <p className="card note">{t.invalidInput[result.reason]}</p>;
+  if (result.kind === "unreadable") return <p className="card note">{t.badInput} <span className="mono">{result.message}</span></p>;
   if (result.kind === "tx") return <TxResult result={result} />;
   if (result.kind === "foreign") {
     const href = result.cid ? `${FOREIGN_URL[result.family]}?cid=${encodeURIComponent(result.cid)}` : FOREIGN_URL[result.family];
@@ -210,7 +213,7 @@ function ResultView({ result, onEdit, rechecking }: { result: Result; onEdit: (e
       <SourceLine source={result.source} />
       <p className={`verdict ${v.status}`}><Mark ok={v.status === "valid"} /> {label} <span className="net">{NETWORKS[result.network].name}</span>{result.edits.length > 0 && <span className="net edited">{t.mech.edited}</span>}</p>
       <p>{result.edits.length ? t.mech.editedLead : lead}</p>
-      <Mechanism links={links(result.doc, result.tx, v.checks)} network={NETWORKS[result.network].name} purpose={result.doc.record?.purpose?.note ?? null}
+      <Mechanism links={links(result.doc, result.tx, v.checks)} network={NETWORKS[result.network].name} purpose={asText(result.doc.record?.purpose?.note) || null}
         edits={result.edits} onEdit={onEdit} rechecking={rechecking} />
       <details className="all-checks">
         <summary>{t.mech.allChecks.replace("{n}", String(v.checks.length))}</summary>
@@ -288,7 +291,8 @@ function DecisionResult({ result }: { result: Extract<Result, { kind: "decision"
   const { t } = usePrefs();
   const r = result.doc.record ?? {};
   const i = r.intent ?? {};
-  const outcome = String(r.decision?.outcome ?? "");
+  const outcome = asText(r.decision?.outcome);
+  const usdc = asText(i.asset).toLowerCase() === NETWORKS[result.network].usdc;
   const lead = !result.ok ? t.decision.invalidLead : outcome === "DENY" ? t.decision.deny : outcome === "WAIT" ? t.decision.wait : t.decision.other;
   return (
     <div>
@@ -297,14 +301,14 @@ function DecisionResult({ result }: { result: Extract<Result, { kind: "decision"
       <p>{lead}</p>
       <dl className="facts mono">
         <dt>{t.decision.outcome}</dt><dd>{outcome}</dd>
-        {r.decision?.reason && <><dt>{t.decision.reason}</dt><dd>{r.decision.reason}</dd></>}
-        {r.decision?.policyVersion && <><dt>{t.decision.policy}</dt><dd>{r.decision.policyVersion}</dd></>}
-        <dt>{t.decision.amount}</dt><dd>{String(i.asset).toLowerCase() === NETWORKS[result.network].usdc ? `${formatUnits(String(i.amount ?? ""), 6)} USDC` : `${i.amount} (${t.rawUnits}, ${short(String(i.asset))})`}</dd>
-        <dt>{t.decision.to}</dt><dd title={i.to}>{short(String(i.to ?? ""))}</dd>
-        <dt>{t.decision.from}</dt><dd title={i.from}>{short(String(i.from ?? ""))}</dd>
-        <dt>{t.decision.resource}</dt><dd>{String(i.resource ?? "")}</dd>
-        {r.purpose?.note && <><dt>{t.decision.purpose}</dt><dd>{r.purpose.note}</dd></>}
-        {r.purpose?.ref && <><dt>{t.decision.ref}</dt><dd>{r.purpose.ref}</dd></>}
+        {r.decision?.reason && <><dt>{t.decision.reason}</dt><dd>{asText(r.decision.reason)}</dd></>}
+        {r.decision?.policyVersion && <><dt>{t.decision.policy}</dt><dd>{asText(r.decision.policyVersion)}</dd></>}
+        <dt>{t.decision.amount}</dt><dd>{i.amount === undefined ? "" : usdc ? `${formatUnits(asText(i.amount), 6)} USDC` : `${asText(i.amount)} (${t.rawUnits}, ${short(asText(i.asset))})`}</dd>
+        <dt>{t.decision.to}</dt><dd title={asText(i.to)}>{short(asText(i.to))}</dd>
+        <dt>{t.decision.from}</dt><dd title={asText(i.from)}>{short(asText(i.from))}</dd>
+        <dt>{t.decision.resource}</dt><dd>{asText(i.resource)}</dd>
+        {r.purpose?.note && <><dt>{t.decision.purpose}</dt><dd>{asText(r.purpose.note)}</dd></>}
+        {r.purpose?.ref && <><dt>{t.decision.ref}</dt><dd>{asText(r.purpose.ref)}</dd></>}
       </dl>
       <p className="note">{t.decision.noChain}</p>
       <CheckGroup title={t.groupReceipt} checks={result.checks} />

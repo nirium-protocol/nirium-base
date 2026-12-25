@@ -9,7 +9,7 @@
     "url": "git+https://github.com/nirium-protocol/nirium-base.git",
     "directory": "base"
   },
-  "homepage": "https://github.com/nirium-protocol/nirium-base#readme",
+  "homepage": "https://nirium.xyz/base",
   "bugs": {
     "url": "https://github.com/nirium-protocol/nirium-base/issues"
   },

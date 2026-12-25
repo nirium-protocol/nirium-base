@@ -45,7 +45,7 @@ test("a transaction the RPC did not answer for is drawn as not checked, not as m
   const v = await withFetch(silent, () => verifyReceipt(receipt));
   assert.equal(v.status, "incomplete");
   const ls = links(receipt, null, "checks" in v ? v.checks : []);
-  assert.deepEqual(ls.filter((l) => !l.ok).map((l) => [l.key, l.failed]), [["amount", "not checked"], ["destination", "not checked"], ["reference", "not checked"], ["where", "not checked"]]);
+  assert.deepEqual(ls.filter((l) => !l.ok).map((l) => [l.key, l.failed]), [["payer", "not checked"], ["amount", "not checked"], ["destination", "not checked"], ["reference", "not checked"], ["where", "not checked"]]);
 });
 
 test("each edit breaks exactly the links it should, with the verifier re-run from cache", async () => {
@@ -76,6 +76,7 @@ test("a file with values of another type is drawn as text, and what it says is n
   // The log next to it is the USDC contract's too, and it moved nothing.
   const next = await odd((d) => { d.record.payment.locator.index = Number(recorded.txReceipt.logs.find((l: any) => l.topics[0] !== TRANSFER).logIndex); });
   assert.deepEqual([next.amount.chain, next.amount.ok], [null, false]);
+  assert.equal(lost.where.state, "fail");
   await odd((d) => { d.agent.key = { a: 1 }; });
   await odd((d) => { d.content_sha256 = ["x"]; });
   const real = by(await check(receipt, rpc)).content.chain;
@@ -84,6 +85,23 @@ test("a file with values of another type is drawn as text, and what it says is n
   const two = { ...tx, nonces: [{ ...tx.nonces[0], nonce: "0x" + "11".repeat(32) }, ...tx.nonces] };
   const { reference } = Object.fromEntries(links(receipt, two, []).map((l) => [l.key, l]));
   assert.equal(reference.chain, reference.receipt);
+});
+
+test("a link passes only when every check behind it ran and passed", async () => {
+  const states = (doc: any, checks: any[]) => Object.fromEntries(links(doc, null, checks).map((l) => [l.key, l.state]));
+  const v = await withFetch(rpc, () => verifyReceipt(receipt));
+  const all = "checks" in v ? v.checks : [];
+  assert.deepEqual([...new Set(Object.values(states(receipt, all)))], ["pass"]);
+  // Without a signature the payer link fails, and the transfer's sender does not make up for it.
+  const { agent, ...unsigned } = receipt;
+  const u = await withFetch(rpc, () => verifyReceipt(unsigned));
+  assert.equal(states(unsigned, "checks" in u ? u.checks : []).payer, "fail");
+  // Take away any one check, or its answer: its link is not checked, never passed and never failed.
+  for (const c of all) {
+    const without = states(receipt, all.filter((x) => x !== c)), silent = states(receipt, all.map((x) => (x === c ? { ...x, ok: false, unchecked: true } : x)));
+    for (const s of [without, silent]) assert.equal(Object.values(s).includes("fail"), false, c.name);
+    if (/^(Transfer|EIP-191|content_sha256|agent\.key|AuthorizationUsed|tx status|asset is|decimals|network == eip155)/.test(c.name)) assert.equal(Object.values(silent).filter((s) => s === "unchecked").length, 1, c.name);
+  }
 });
 
 // ─── A receipt with a post-quantum signature (Base Sepolia, 8-dic-2026) ──────────────

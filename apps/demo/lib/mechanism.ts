@@ -14,7 +14,7 @@ export type Link = { key: LinkKey; receipt: string; chain: string | null; ok: bo
 const DECIDED_BY: Record<LinkKey, RegExp> = {
   content: /^content_sha256 |^agent\.statement /,
   payer: /^agent\.key |^EIP-191 signature|^Transfer\.from /,
-  amount: /^Transfer\.value |^log \d+ emitted by asset|^asset is |^decimals /,
+  amount: /^Transfer\.value |^log \d+ emitted by asset/,
   destination: /^Transfer\.to /,
   reference: /^AuthorizationUsed/,
   where: /^network == eip155:|^tx |^log \d+ is Transfer/,
@@ -33,6 +33,8 @@ export function links(doc: any, tx: TxView | null, checks: Check[]): Link[] {
   const nonce = (used.find((n) => n.nonce === p.x402.nonce.toLowerCase()) ?? used[0])?.nonce ?? null;
   // USDC has 6 decimals, whatever the file says; a file that says something else is shown as it is.
   const usdc = (a: string) => `${formatUnits(a, 6)} USDC`;
+  // The amount also needs the token and its decimals, which say nothing on their own when no transfer was found.
+  const unit = checks.find((c) => !c.ok && /^asset is |^decimals /.test(c.name));
   const pick = (key: LinkKey) => {
     const mine = checks.filter((c) => DECIDED_BY[key].test(c.name));
     const bad = mine.find((c) => !c.ok);
@@ -42,7 +44,7 @@ export function links(doc: any, tx: TxView | null, checks: Check[]): Link[] {
     // The content link is not on chain: its right side is the hash this browser computed.
     { key: "content", receipt: short(doc.content_sha256), chain: short(checks.find((c) => c.name.startsWith("content_sha256"))?.detail.match(/computed=(\w+)$/)?.[1] ?? ""), ...pick("content") },
     { key: "payer", receipt: short(doc.agent?.key ?? p.from), chain: x ? short(x.from) : null, ...pick("payer") },
-    { key: "amount", receipt: p.decimals === 6 ? usdc(p.amount) : `${p.amount} (decimals ${short(p.decimals)})`, chain: x ? (x.usdc ? usdc(x.value) : `${x.value} (${short(x.token)})`) : null, ...pick("amount") },
+    { key: "amount", receipt: p.decimals === 6 ? usdc(p.amount) : `${p.amount} (decimals ${short(p.decimals)})`, chain: x ? (x.usdc ? usdc(x.value) : `${x.value} (${short(x.token)})`) : null, ...pick("amount"), ...(unit ? { ok: false, failed: unit.name } : {}) },
     { key: "destination", receipt: short(p.to), chain: x ? short(x.to) : null, ...pick("destination") },
     { key: "reference", receipt: short(p.x402?.nonce ?? ""), chain: nonce ? short(nonce) : null, ...pick("reference") },
     { key: "where", receipt: short(p.tx), chain: tx ? `block ${tx.block}` : null, ...pick("where") },

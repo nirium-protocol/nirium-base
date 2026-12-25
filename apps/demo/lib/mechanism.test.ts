@@ -62,6 +62,8 @@ test("a file with values of another type is drawn as text, and what it says is n
     const { amount } = await odd((d) => { d.record.payment.decimals = decimals; });
     assert.deepEqual([amount.chain, amount.ok, amount.failed], ["0.01 USDC", false, "decimals == 6"], JSON.stringify(decimals));
   }
+  const lost = await odd((d) => { d.record.payment.locator.index = 999999; });
+  assert.deepEqual([lost.amount.chain, lost.amount.ok, lost.amount.failed], [null, false, "not checked"]);
   await odd((d) => { d.agent.key = { a: 1 }; });
   await odd((d) => { d.content_sha256 = ["x"]; });
   const real = by(await check(receipt, rpc)).content.chain;
